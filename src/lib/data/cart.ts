@@ -198,9 +198,7 @@ export async function deleteLineItem(lineId: string) {
     throw new Error("Missing cart ID when deleting line item")
   }
 
-  const headers = {
-    ...(await getAuthHeaders()),
-  }
+  const headers = {}
 
   await sdk.store.cart
     .deleteLineItem(cartId, lineId, headers)
